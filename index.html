@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مطعم نديم للمأكولات الشرقية - أطباق أصيلة، أجواء دافئة، وحجز طاولات بسهولة.">
+  <title>مطعم نديم | أصالة المذاق</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+    :root {
+      --cream: #fff8eb;
+      --paper: #fffdf8;
+      --ink: #2f2119;
+      --muted: #75665d;
+      --gold: #c99132;
+      --gold-dark: #a56d1d;
+      --red: #8c3a2f;
+      --green: #425a45;
+      --line: rgba(80, 54, 38, .14);
+      --shadow: 0 18px 50px rgba(69, 43, 25, .12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    body.menu-open { overflow: hidden; }
+    h1, h2, h3, .brand, .nav a, .eyebrow, .btn, .tag, .price {
+      font-family: "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 96px 0; }
+    .section-head { max-width: 700px; margin-bottom: 42px; }
+    .eyebrow {
+      color: var(--red);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 5.2rem); line-height: 1.3; margin-bottom: 20px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.35; margin-bottom: 14px; }
+    h3 { font-size: 1.18rem; line-height: 1.5; margin-bottom: 8px; }
+    .muted { color: var(--muted); }
+
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+    .nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--ink);
+      background: var(--gold);
+      border-radius: 50% 50% 45% 45%;
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: .82rem; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover { color: #f2bd65; }
+    .nav-cta { padding: 11px 18px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 760px;
+      display: grid;
+      align-items: end;
+      position: relative;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(32,17,10,.92) 0%, rgba(32,17,10,.68) 52%, rgba(32,17,10,.22) 100%),
+        url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85') center/cover;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 160px;
+      background: linear-gradient(transparent, rgba(21,13,8,.55));
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 180px 0 120px;
+    }
+    .hero-copy { max-width: 760px; }
+    .hero .eyebrow { color: #f2bd65; }
+    .hero p { max-width: 620px; color: rgba(255,255,255,.82); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--red); }
+    .btn-primary:hover { background: #723027; }
+    .btn-light { color: #fff; border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.08); }
+    .btn-light:hover { background: rgba(255,255,255,.16); }
+    .hero-stats {
+      display: flex;
+      gap: 38px;
+      margin-top: 48px;
+      color: rgba(255,255,255,.85);
+    }
+    .hero-stats strong { display: block; color: #fff; font-family: "Noto Kufi Arabic", sans-serif; font-size: 1.35rem; }
+    .hero-stats span { font-size: .85rem; }
+
+    .feature-strip {
+      position: relative;
+      z-index: 3;
+      margin-top: -46px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--paper);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .feature {
+      display: flex;
+      gap: 16px;
+      padding: 28px 30px;
+      border-left: 1px solid var(--line);
+    }
+    .feature:last-child { border-left: 0; }
+    .feature-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--red);
+      background: #f6e8d7;
+      border-radius: 50%;
+      font-size: 1.25rem;
+    }
+    .feature h3 { margin: 2px 0 2px; font-size: .95rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .menu-section { background: var(--paper); }
+    .menu-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .filter {
+      padding: 9px 17px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .filter.active, .filter:hover { color: #fff; background: var(--red); border-color: var(--red); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .dish {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .dish:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(71,44,25,.09); }
+    .dish img { width: 150px; height: 125px; object-fit: cover; border-radius: 14px; }
+    .dish-body { padding: 8px 4px; }
+    .dish-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .dish-title h3 { margin: 0; }
+    .price { color: var(--red); font-size: .95rem; font-weight: 800; white-space: nowrap; }
+    .dish p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .tag { display: inline-block; margin-top: 10px; color: var(--green); font-size: .65rem; font-weight: 800; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .about-media {
+      position: relative;
+      min-height: 580px;
+    }
+    .about-media img {
+      width: 88%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 160px 160px 24px 24px;
+    }
+    .about-badge {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 210px;
+      padding: 24px;
+      color: #fff;
+      background: var(--green);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .about-badge strong { display: block; font-family: "Noto Kufi Arabic", sans-serif; font-size: 2.1rem; line-height: 1.2; }
+    .about-copy p { color: var(--muted); }
+    .about-list { display: grid; gap: 12px; margin: 26px 0 32px; }
+    .about-list span { display: flex; align-items: center; gap: 10px; }
+    .check { display: inline-grid; place-items: center; width: 25px; height: 25px; color: #fff; background: var(--green); border-radius: 50%; font-size: .75rem; }
+
+    .booking { background: var(--green); color: #fff; }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .booking .eyebrow { color: #efbd72; }
+    .booking-copy p { color: rgba(255,255,255,.75); }
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 30px;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-family: "Noto Kufi Arabic", sans-serif; font-size: .72rem; font-weight: 700; }
+    input, select {
+      width: 100%;
+      height: 50px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,145,50,.13); }
+    .form-status {
+      display: none;
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 12px;
+      color: #fff;
+      background: var(--green);
+      border-radius: 10px;
+      font-size: .9rem;
+      text-align: center;
+    }
+    .form-status.show { display: block; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 30px;
+    }
+    .contact-card {
+      padding: 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .contact-items { display: grid; gap: 22px; margin-top: 26px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-item .feature-icon { width: 42px; height: 42px; }
+    .contact-item strong { display: block; font-family: "Noto Kufi Arabic", sans-serif; font-size: .78rem; }
+    .contact-item p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+    .map {
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(rgba(66,90,69,.82), rgba(66,90,69,.82)),
+        url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1400&q=80') center/cover;
+      border-radius: var(--radius);
+    }
+    .map-pin {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      background: var(--red);
+      border: 8px solid rgba(255,255,255,.28);
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-45deg);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .map-pin span { transform: rotate(45deg); font-size: 1.5rem; }
+    .map-label {
+      position: absolute;
+      bottom: 26px;
+      padding: 10px 18px;
+      background: rgba(47,33,25,.9);
+      border-radius: 999px;
+      font-size: .83rem;
+    }
+
+    footer {
+      padding: 32px 0;
+      color: rgba(255,255,255,.72);
+      background: #261915;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      transition: background .2s ease;
+    }
+    .socials a:hover { background: var(--red); }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: rgba(38,25,21,.97);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.1rem; }
+      .menu-toggle { position: relative; z-index: 31; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { border-left: 0; border-bottom: 1px solid var(--line); }
+      .feature:last-child { border-bottom: 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about, .booking-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
+      .about-media { min-height: 520px; }
+      .about-media img { height: 470px; }
+      .booking-copy { max-width: 680px; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .container { width: min(100% - 28px, 1160px); }
+      .section { padding: 72px 0; }
+      .hero { min-height: 720px; background-position: 62% center; }
+      .hero-inner { padding: 150px 0 100px; }
+      h1 { font-size: 2.45rem; }
+      .hero-stats { gap: 20px; }
+      .hero-stats strong { font-size: 1.1rem; }
+      .feature-strip { margin-top: -28px; }
+      .feature { padding: 22px; }
+      .menu-top { align-items: flex-start; flex-direction: column; }
+      .dish { grid-template-columns: 100px 1fr; gap: 14px; }
+      .dish img { width: 100px; height: 105px; }
+      .dish-title { align-items: flex-start; flex-direction: column; gap: 2px; }
+      .about-media { min-height: 440px; }
+      .about-media img { width: 94%; height: 390px; }
+      .about-badge { width: 180px; padding: 18px; }
+      .booking-form { grid-template-columns: 1fr; padding: 22px; }
+      .field.full { grid-column: auto; }
+      .contact-card { padding: 26px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" aria-label="نديم - الصفحة الرئيسية">
+        <span class="brand-mark">ن</span>
+        <span>نديم</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">قائمة الطعام</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+        <a class="nav-cta" href="#booking">احجز طاولة</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">أصالة المذاق العربي</p>
+          <h1>كل لقمة تحكي حكاية</h1>
+          <p>نقدم أشهى المأكولات الشرقية بلمسة عصرية، من مكونات طازجة ووصفات تحترم التراث وتفاجئ الحواس.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">احجز طاولتك الآن</a>
+            <a class="btn btn-light" href="#menu">اكتشف قائمة الطعام</a>
+          </div>
+          <div class="hero-stats" aria-label="إحصاءات المطعم">
+            <div><strong>+15</strong><span>سنة من الخبرة</span></div>
+            <div><strong>4.9</strong><span>تقييم العملاء</span></div>
+            <div><strong>50+</strong><span>طبقاً أصيلاً</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="feature-strip">
+      <div class="container feature-grid">
+        <article class="feature">
+          <span class="feature-icon">✦</span>
+          <div><h3>مكونات طازجة</h3><p>نختار أجود الخامات يومياً.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">♨</span>
+          <div><h3>وصفات أصيلة</h3><p>نكهات شرقية بلمسة مميزة.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">⌂</span>
+          <div><h3>أجواء دافئة</h3><p>مكان مثالي للقاءات والعائلات.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="menu-top">
+          <div class="section-head">
+            <p class="eyebrow">اختياراتنا المفضلة</p>
+            <h2>قائمة الطعام</h2>
+            <p class="muted">مجموعة مختارة من الأطباق المحضرة بعناية لتجعل كل زيارة ذكرى لا تُنسى.</p>
+          </div>
+        </div>
+        <div class="filters" aria-label="تصنيفات قائمة الطعام">
+          <button class="filter active" type="button" data-filter="all">الكل</button>
+          <button class="filter" type="button" data-filter="appetizer">المقبلات</button>
+          <button class="filter" type="button" data-filter="main">الأطباق الرئيسية</button>
+          <button class="filter" type="button" data-filter="dessert">الحلويات</button>
+          <button class="filter" type="button" data-filter="drink">المشروبات</button>
+        </div>
+        <div class="menu-grid">
+          <article class="dish" data-category="appetizer">
+            <img src="https://images.unsplash.com/photo-1572449043416-55f4685bb05a?auto=format&fit=crop&w=500&q=80" alt="حمص بالطحينة">
+            <div class="dish-body">
+              <div class="dish-title"><h3>حمص نديم</h3><span class="price">18 ر.س</span></div>
+              <p>حمص ناعم بطحينة السمسم، زيت زيتون، وبقدونس طازج.</p>
+              <span class="tag">نباتي</span>
+            </div>
+          </article>
+          <article class="dish" data-category="appetizer">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" alt="فلافل مقرمشة">
+            <div class="dish-body">
+              <div class="dish-title"><h3>فلافل شامية</h3><span class="price">16 ر.س</span></div>
+              <p>فلافل مقرمشة مع سلطة خضار، طحينة، ومخللات منزلية.</p>
+              <span class="tag">نباتي</span>
+            </div>
+          </article>
+          <article class="dish" data-category="main">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="مشاوي شرقية">
+            <div class="dish-body">
+              <div class="dish-title"><h3>مشاوي نديم</h3><span class="price">78 ر.س</span></div>
+              <p>تشكيلة من الكباب والكفتة والدجاج المشوي مع أرز وخضار.</p>
+              <span class="tag">الأكثر طلباً</span>
+            </div>
+          </article>
+          <article class="dish" data-category="main">
+            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=500&q=80" alt="منسف باللحم">
+            <div class="dish-body">
+              <div class="dish-title"><h3>منسف أردني</h3><span class="price">68 ر.س</span></div>
+              <p>لحم طري مع أرز ومُرَبّى لبن جِبْن، مقدّم على خبز الشراك.</p>
+              <span class="tag">مميز</span>
+            </div>
+          </article>
+          <article class="dish" data-category="dessert">
+            <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=500&q=80" alt="كنافة">
+            <div class="dish-body">
+              <div class="dish-title"><h3>كنافة بالجبن</h3><span class="price">26 ر.س</span></div>
+              <p>كنافة ذهبية مقرمشة بحشوة الجبن والفستق، وسكر قطر خفيف.</p>
+              <span class="tag">طازجة يومياً</span>
+            </div>
+          </article>
+          <article class="dish" data-category="drink">
+            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=500&q=80" alt="مشروب نعناع">
+            <div class="dish-body">
+              <div class="dish-title"><h3>ليمون نعناع</h3><span class="price">14 ر.س</span></div>
+              <p>ليمون طازج، نعناع بري، وثلج، محضر عند الطلب.</p>
+              <span class="tag">منعش</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about-media">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="أجواء مطعم نديم">
+          <div class="about-badge"><strong>15+</strong><span>عاماً من شغف المذاق</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">قصتنا</p>
+          <h2>من المطبخ العربي إلى قلب تجربتك</h2>
+          <p>بدأت رحلة نديم بحب الوصفات التي تجمع العائلة حول المائدة. واليوم، نحافظ على روح هذا التراث ونقدمه بأسلوب عصري يجمع بين الجودة والدفء والضيافة الأصيلة.</p>
+          <div class="about-list">
+            <span><i class="check">✓</i>مكونات طازجة ومختارة يومياً</span>
+            <span><i class="check">✓</i>وصفات عربية أصيلة بطابع مميز</span>
+            <span><i class="check">✓</i>خدمة ودودة وأجواء عائلية دافئة</span>
+          </div>
+          <a class="btn btn-primary" href="#contact">اكتشف موقعنا</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">احجز مكانك</p>
+          <h2>مائدتك تنتظرك</h2>
+          <p>اختر التاريخ والوقت المناسبين، وسنجهز لك طاولة مريحة ومميزة. للحجوزات الكبيرة، يرجى التواصل معنا مباشرة.</p>
+        </div>
+        <form class="booking-form" id="reservation-form">
+          <div class="field full">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" name="name" type="text" placeholder="اكتب اسمك" required>
+          </div>
+          <div class="field">
+            <label for="date">التاريخ</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="time">الوقت</label>
+            <input id="time" name="time" type="time" required>
+          </div>
+          <div class="field full">
+            <label for="guests">عدد الأشخاص</label>
+            <select id="guests" name="guests" required>
+              <option value="">اختر عدد الأشخاص</option>
+              <option>شخص واحد</option>
+              <option>شخصان</option>
+              <option>3 أشخاص</option>
+              <option>4 أشخاص</option>
+              <option>5 أشخاص</option>
+              <option>6 أشخاص أو أكثر</option>
+            </select>
+          </div>
+          <button class="btn btn-primary full" type="submit">تأكيد الحجز</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">زورونا</p>
+          <h2>تواصل معنا</h2>
+          <p class="muted">نحن بانتظاركم كل يوم لتقديم تجربة طعام لا تُنسى.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>معلومات المطعم</h3>
+            <div class="contact-items">
+              <div class="contact-item">
+                <span class="feature-icon">⌖</span>
+                <div><strong>العنوان</strong><p>شارع الأمير محمد، حي العليا، الرياض</p></div>
+              </div>
+              <div class="contact-item">
+                <span class="feature-icon">◷</span>
+                <div><strong>ساعات العمل</strong><p>يومياً من 12 ظهراً حتى 12 منتصف الليل</p></div>
+              </div>
+              <div class="contact-item">
+                <span class="feature-icon">☎</span>
+                <div><strong>الهاتف</strong><p dir="ltr">+966 55 123 4567</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="map" aria-label="خريطة موقع المطعم">
+            <div class="map-pin"><span>ن</span></div>
+            <div class="map-label">مطعم نديم - حي العليا</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand"><span class="brand-mark">ن</span><span>نديم</span></div>
+      <p>© 2026 مطعم نديم — كل الحقوق محفوظة.</p>
+      <div class="socials" aria-label="روابط التواصل الاجتماعي">
+        <a href="#" aria-label="إنستغرام">◎</a>
+        <a href="#" aria-label="تيك توك">♪</a>
+        <a href="#" aria-label="واتساب">◉</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+        document.body.classList.remove('menu-open');
+      });
+    });
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('.filter.active').classList.remove('active');
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.dish').forEach(dish => {
+          dish.hidden = filter !== 'all' && dish.dataset.category !== filter;
+        });
+      });
+    });
+
+    const dateInput = document.querySelector('#date');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().split('T')[0];
+    dateInput.min = localToday;
+
+    document.querySelector('#reservation-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const status = event.currentTarget.querySelector('.form-status');
+      const name = event.currentTarget.elements.name.value.trim();
+      status.textContent = `شكراً ${name}، تم استلام طلب حجزك وسنتواصل معك للتأكيد.`;
+      status.classList.add('show');
+      event.currentTarget.reset();
+      dateInput.min = localToday;
+    });
+  </script>
+</body>
+</html>
