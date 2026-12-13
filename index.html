@@ -121,6 +121,24 @@
       padding: 180px 0 120px;
     }
     .hero-copy { max-width: 760px; }
+    .welcome-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 12px 18px;
+      color: #fff;
+      background: rgba(140,58,47,.92);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      font-family: "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .welcome-note strong { color: #f5c46f; }
     .hero .eyebrow { color: #f2bd65; }
     .hero p { max-width: 620px; color: rgba(255,255,255,.82); font-size: 1.12rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
@@ -402,6 +420,11 @@
       .hero { min-height: 720px; background-position: 62% center; }
       .hero-inner { padding: 150px 0 100px; }
       h1 { font-size: 2.45rem; }
+      .welcome-note {
+        align-items: flex-start;
+        border-radius: 18px;
+        font-size: .72rem;
+      }
       .hero-stats { gap: 20px; }
       .hero-stats strong { font-size: 1.1rem; }
       .feature-strip { margin-top: -28px; }
@@ -442,6 +465,9 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="hero-copy">
+          <div class="welcome-note">
+            أهلاً بكم في مطعم نديم ضيوف الكرام — التوصيل مجاني عند الطلب من الموقع، وخصم <strong>15%</strong>
+          </div>
           <p class="eyebrow">أصالة المذاق العربي</p>
           <h1>كل لقمة تحكي حكاية</h1>
           <p>نقدم أشهى المأكولات الشرقية بلمسة عصرية، من مكونات طازجة ووصفات تحترم التراث وتفاجئ الحواس.</p>
